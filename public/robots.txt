@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rajkumar-grimoire.vercel.app/sitemap.xml

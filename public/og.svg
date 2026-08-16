@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="topBloom" cx="50%" cy="10%" r="70%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cornerBloom" cx="88%" cy="86%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sigilBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="#05030F" />
+  <rect width="1200" height="630" fill="url(#topBloom)" />
+  <rect width="1200" height="630" fill="url(#cornerBloom)" />
+  <rect width="1200" height="630" filter="url(#grain)" opacity="0.05" />
+
+  <!-- Sigil -->
+  <g transform="translate(930 315)">
+    <circle r="230" fill="url(#sigilBloom)" />
+    <g fill="none" stroke="#A855F7" stroke-linecap="round">
+      <circle r="196" stroke-width="1.6" opacity="0.5" />
+      <circle r="180" stroke-width="7" opacity="0.22" stroke-dasharray="2 16" />
+      <circle r="136" stroke-width="1.4" opacity="0.38" />
+      <circle r="66" stroke-width="1.4" opacity="0.45" />
+      <polyline
+        points="0,-112 97.0,55.9 -87.5,-70.0 87.5,-70.0 -97.0,55.9 0,112 0,-112"
+        stroke-width="1.6"
+        opacity="0.6"
+      />
+    </g>
+    <g fill="none" stroke="#F0ABFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+      <path d="M0 -40 L0 44 M0 -16 L24 0 M0 -16 L-24 0 M-18 30 L18 30" />
+    </g>
+  </g>
+
+  <!-- Corner brackets -->
+  <g stroke="#22D3EE" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M56 96 L56 56 L96 56" />
+    <path d="M1144 534 L1144 574 L1104 574" />
+  </g>
+
+  <!-- Type -->
+  <text x="96" y="196" fill="#22D3EE" font-family="Rajdhani, 'Segoe UI', sans-serif" font-size="26" font-weight="700" letter-spacing="13">
+    THE HUNTER’S GRIMOIRE
+  </text>
+
+  <text x="96" y="288" fill="#FFFFFF" font-family="Cinzel, Georgia, serif" font-size="76" font-weight="700" letter-spacing="4">
+    RAJKUMAR
+  </text>
+  <text x="96" y="368" fill="#FFFFFF" font-family="Cinzel, Georgia, serif" font-size="76" font-weight="700" letter-spacing="4">
+    GEHLOT
+  </text>
+
+  <rect x="96" y="404" width="150" height="2" fill="#A855F7" />
+
+  <text x="96" y="452" fill="#F0ABFC" font-family="Rajdhani, 'Segoe UI', sans-serif" font-size="30" font-weight="600" letter-spacing="7">
+    AI-ENABLED FULL-STACK DEVELOPER
+  </text>
+  <text x="96" y="498" fill="#C4B5D8" font-family="Rajdhani, 'Segoe UI', sans-serif" font-size="24" font-weight="500" letter-spacing="7">
+    JAIPUR, RAJASTHAN
+  </text>
+
+  <!-- Rank chip -->
+  <g transform="translate(96 534)">
+    <path d="M12 0 H86 L74 40 H0 Z" fill="#0D0A1F" stroke="#FBBF24" stroke-width="1.6" />
+    <text x="30" y="28" fill="#FBBF24" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700">S</text>
+    <text x="102" y="28" fill="#FBBF24" font-family="Rajdhani, 'Segoe UI', sans-serif" font-size="20" font-weight="700" letter-spacing="6">RANK</text>
+  </g>
+</svg>
