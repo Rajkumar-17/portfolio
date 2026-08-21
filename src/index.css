@@ -17,6 +17,9 @@
   --color-line-strong: var(--c-line-strong);
   --color-seal: var(--c-seal);
   --color-field: var(--c-field);
+  --color-neon: var(--c-neon);
+  --color-neon-2: var(--c-neon-2);
+  --color-awning: var(--c-awning);
 
   --font-display: 'EB Garamond', 'Sabon LT Std', 'Times New Roman', Times, serif;
   --font-sans: 'EB Garamond', 'Sabon LT Std', 'Times New Roman', Times, serif;
@@ -33,6 +36,13 @@
     --c-line-strong: rgb(58 52 39 / 0.5);
     --c-seal: #a8433c;
     --c-field: #c6b996;
+
+    /* The far north-east of the plate has been rebuilt in the present day and
+       lit accordingly. Kept just desaturated enough to sit on parchment. */
+    --c-neon: #0f9fb5;
+    --c-neon-2: #cc3f7e;
+    /* Market awnings. */
+    --c-awning: #b3543f;
     color-scheme: light;
   }
 
