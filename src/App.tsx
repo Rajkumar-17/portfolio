@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Overture } from './intro/Overture'
 import { Graticule } from './survey/Graticule'
 import { SurveyMap } from './survey/SurveyMap'
+import { Compass } from './survey/Compass'
 import { SectionBar } from './survey/SectionBar'
 import { Sheet } from './survey/Sheet'
 import { profile } from './data/content'
@@ -30,13 +31,7 @@ export default function App() {
               {profile.name}
             </h1>
           }
-          north={
-            <svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true">
-              <path d="M8 34 L8 8" stroke="var(--c-ink)" strokeWidth="1" />
-              <path d="M8 0 L12 10 L8 7.4 L4 10 Z" fill="var(--c-ink)" />
-              <path d="M13 5 L16 5" stroke="var(--c-ink)" strokeWidth="1" />
-            </svg>
-          }
+          north={<Compass size={92} />}
           footer={<SectionBar active={open} onPick={setOpen} />}
         >
           <SurveyMap active={open} onOpen={setOpen} />

@@ -31,9 +31,9 @@ export function Graticule({ children, title, corner, north, footer }: Props) {
     <div className="absolute inset-0 flex flex-col">
       {/* ---- masthead ---- */}
       <div className="relative flex shrink-0 items-start justify-between px-4 pt-4 sm:px-6 sm:pt-6">
-        <div className="w-24 shrink-0">{corner}</div>
+        <div className="w-24 shrink-0 sm:w-28">{corner}</div>
         <div className="min-w-0 flex-1 text-center">{title}</div>
-        <div className="flex w-24 shrink-0 justify-end">{north}</div>
+        <div className="flex w-24 shrink-0 justify-end sm:w-28">{north}</div>
       </div>
 
       {/* ---- column reference, head of sheet ---- */}
@@ -67,8 +67,12 @@ export function Graticule({ children, title, corner, north, footer }: Props) {
             </g>
           </svg>
 
-          {/* the drawing */}
-          <div className="absolute inset-[3px] overflow-hidden">{children}</div>
+          {/* The drawing is held off the neat line. A survey sheet always
+              leaves margin inside its border — content butted against the rule
+              reads as a screenshot of a map rather than a printed plan. */}
+          <div className="absolute inset-[3px] overflow-hidden p-5 sm:p-8 lg:p-10">
+            {children}
+          </div>
         </div>
 
         <RowRule side="right" />
