@@ -9,12 +9,12 @@ type Props = {
 export function SectionBar({ active, onPick }: Props) {
   return (
     <nav
-      className="pointer-events-auto absolute inset-x-0 bottom-0 px-4 pb-5 sm:px-9 sm:pb-7"
+      className="px-8 pb-4 pt-1 sm:px-10 sm:pb-5"
       aria-label="Sections"
     >
-      <div className="mx-auto max-w-4xl">
+      <div>
         <div className="burin-rule mb-3" />
-        <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 sm:justify-between">
+        <ul className="flex flex-wrap items-baseline justify-center gap-x-8 gap-y-1 sm:justify-start sm:gap-x-12">
           {sections.map((s) => {
             const on = active === s.id
             return (

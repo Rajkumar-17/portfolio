@@ -26,6 +26,10 @@ export function SurveyMap({ active, onOpen }: Props) {
     <svg
       viewBox={`-3 -4 ${PLAN.w + 6} ${PLAN.h + 8}`}
       className="h-full w-full"
+      // Fill the ruled frame rather than letterbox inside it. Slicing crops
+      // the outermost parcels, which is what a sheet does at its neat line;
+      // stretching instead would drag the lettering out of shape.
+      preserveAspectRatio="xMidYMid slice"
       // Hover is cleared at the sheet edge as well as per parcel: a pointer
       // that leaves the window mid-parcel never fires the parcel's own
       // mouseleave, which would otherwise strand the highlight on the wrong
