@@ -2,39 +2,51 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#05030F" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#F3EDDE" />
+
+    <!-- Blunt on purpose: this is what shows in a search result and a browser tab. -->
+    <title>Rajkumar Gehlot — Full-stack Engineer, Game Developer &amp; 3D Artist | Jaipur</title>
+    <meta
+      name="description"
+      content="Full-stack engineer in Jaipur, India. Production backends in Node, PostgreSQL, Redis and BullMQ for a lending platform. Unity games and Blender 3D. Available for freelance."
+    />
+    <link rel="canonical" href="https://rajkumargehlot.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rajkumar Gehlot — Full-stack Engineer, Game Developer & 3D Artist" />
+    <meta
+      property="og:description"
+      content="Production backends, Unity games, Blender models. Jaipur, India. Available for freelance."
+    />
+    <meta property="og:image" content="/og.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap"
     />
 
-    <title>Rajkumar Gehlot — The Hunter's Grimoire</title>
-    <meta
-      name="description"
-      content="The portfolio of Rajkumar Gehlot, AI-Enabled Full-Stack Developer in Jaipur, Rajasthan — rendered as an interactive grimoire."
-    />
-    <meta name="author" content="Rajkumar Gehlot" />
-    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rajkumar Gehlot",
+        "jobTitle": "Full-stack Engineer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Jaipur", "addressCountry": "IN" },
+        "email": "rajkumargehlot1212000@gmail.com",
+        "url": "https://rajkumargehlot.vercel.app/",
+        "sameAs": ["https://github.com/Rajkumar-17"],
+        "knowsAbout": ["Node.js", "PostgreSQL", "Redis", "React", "Unity", "Blender", "OCR"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <div style="padding: 2rem; color: #c4b5d8; background: #05030f; font-family: system-ui, sans-serif">
-        <h1>Rajkumar Gehlot — AI-Enabled Full-Stack Developer</h1>
-        <p>
-          This grimoire needs JavaScript to open. Reach me at
-          <a style="color: #22d3ee" href="mailto:rajkumargehlot1212000@gmail.com">rajkumargehlot1212000@gmail.com</a>
-          or on <a style="color: #22d3ee" href="https://github.com/Rajkumar-17">GitHub</a>.
-        </p>
-      </div>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

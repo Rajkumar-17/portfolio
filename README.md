@@ -1,112 +1,98 @@
-# The Hunter's Grimoire
+# Rajkumar Gehlot — Portfolio
 
-Personal portfolio of **Rajkumar Gehlot** — AI-Enabled Full-Stack Developer, Jaipur — built as an
-interactive magical book. Twelve leaves, each its own deep-linkable route, wrapped in a
-Solo-Leveling-inspired System UI.
+Personal site for Rajkumar Gehlot: full-stack engineer, game developer, 3D artist. Jaipur, India.
 
-Everything visual is original and generated in-browser: the runes, sigils, ember field, leather
-boards and OG image are CSS/SVG/canvas. No third-party artwork is downloaded or embedded.
+## The idea: viewport shading
 
-## Stack
+Every Blender user knows the shading spheres in the top-right of the viewport. This site has that
+control, and it genuinely works — the whole page renders in one of two modes:
 
-| Concern | Choice |
-| --- | --- |
-| Build | Vite 6 + React 18 + TypeScript (strict) |
-| Styling | Tailwind CSS v4 (CSS-first `@theme` tokens) |
-| Motion | Framer Motion |
-| Page turn | `react-pageflip` (StPageFlip) |
-| Routing | `react-router-dom` v6 |
-| Icons | `lucide-react` |
-| Head tags | `react-helmet-async` |
-| Audio | Web Audio API — synthesised, no sample files, muted by default |
+- **Rendered** — lit, warm, full colour. The default.
+- **Wireframe** — unlit. Hairlines, no fills, quad diagonals, corner vertices exposed. The name in
+  the hero stays a pure outline, because an unlit viewport has nothing to fill it with.
 
-## Getting started
+Toggle it with the control in the header or by pressing <kbd>Z</kbd>, the same key Blender uses.
+The choice is persisted.
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # tsc -b && vite build
-npm run preview    # serve dist/ locally
-npm run typecheck  # types only
-npm run lint       # oxlint
-```
+It is implemented as a `data-shading` attribute on `<html>`. Every colour in the system is an
+indirection through a CSS custom property, so flipping the attribute re-skins the entire site
+without re-rendering a single React component.
 
-## Configuration
+## Why it looks like this
 
-One optional environment variable. Copy `.env.example` to `.env.local` if you want the contact form:
+The design follows a research pass on what actually earns a recruiter's contact, and what has
+become invisible through overuse.
 
-```bash
-VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxxxxx
-```
-
-When it is absent the form is not rendered at all and the contact page shows only the direct
-mail / phone / GitHub / résumé links.
+- **The first paint is plain text.** Name, roles, location, availability and the value proposition
+  are all in the initial HTML with no animation gating them. Visual-appeal judgements land in
+  around 50ms and recruiters average ~7.4s on a first scan, so nothing important waits on a reveal.
+- **Every project says what he personally did.** The single most common reason a good portfolio
+  gets passed over is that the reviewer cannot tell the candidate's actual contribution. Each
+  project carries numbered leader-line callouts under a "Responsible for" heading, in first person.
+  Never "we".
+- **No live 3D.** three.js costs ~87KB gzipped before a single model loads, and GitHub has
+  thousands of near-identical tutorial-derived "3D developer portfolios". For someone who actually
+  models, shipping generic tutorial 3D reads as following rather than authoring.
+- **Deliberately avoided:** dark-mode-plus-neon, "Hi, I'm X", terminal/CLI portfolios, particle
+  constellations, matrix rain, tech-stack logo walls, skill percentage bars, certificate grids,
+  GitHub contribution graphs, custom cursors, scroll-jacking, bento grids, glassmorphism, sound
+  gates, percentage preloaders, and "ask my AI about my resume" widgets.
 
 ## Content
 
-**All copy lives in [`src/data/content.ts`](src/data/content.ts).** Pages read from it; there are no
-hardcoded strings in JSX. That file also owns the page registry — folio order, routes, labels, SEO
-titles and descriptions, and the System toast lines. To add a project:
+All copy lives in `src/data/content.ts`. Components read from it and hardcode nothing.
+Everything in it comes from `resume-2025.pdf` or the public GitHub account — nothing is invented.
 
-1. Append a `Raid` to `raids`.
-2. Append a matching `PageMeta` to `pages` where you want the leaf to sit.
-3. Add the id to `pageComponents` in [`src/book/pageComponents.tsx`](src/book/pageComponents.tsx).
+### Links still needed
 
-Design tokens are mirrored in [`src/theme.ts`](src/theme.ts) (for canvas/SVG/meta) and the `@theme`
-block in [`src/index.css`](src/index.css) (for Tailwind classes). Change both together.
+Three URLs are not in the resume and are marked `NEEDS_URL` in `src/data/content.ts`. Until they
+are filled in, the UI shows a visible "Link pending" state rather than linking nowhere:
 
-## How the book works
-
-- All twelve leaves are mounted at once — StPageFlip needs the DOM nodes to animate between them.
-- The router is the source of truth. Navigating (arrows, keyboard, Quick Travel, browser
-  back/forward) changes the URL; an effect turns the book to the matching leaf.
-- A reader-driven turn (drag, swipe, corner curl) fires `onFlip`, which pushes the new URL.
-- On desktop the leaves are grouped `[1] [2,3] [4,5] … [12]`. A deep link to a right-hand leaf turns
-  to its spread and keeps its own URL, so `/raid/lms` always resolves to page 6.
-- Below 768px the book remounts in portrait mode: one leaf, swipe to turn.
-
-Two dependency quirks are worked around deliberately, and both are commented at the call site:
-`main.tsx` omits `StrictMode` (react-pageflip's ref collection can't survive a double mount), and
-`BookShell` memoises its children (react-pageflip rebuilds the whole book whenever the children array
-is a new reference).
-
-## Accessibility & motion
-
-- `prefers-reduced-motion` disables the ember canvas, replaces the page curl with a cross-fade, and
-  collapses the intro to its final state.
-- Full keyboard support: `←` / `→` turn pages, `Esc` closes modals, Quick Travel traps focus and
-  restores it on close.
-- Skip link, semantic landmarks, visible purple focus rings, and a single `<h1>` per route (inactive
-  leaves demote to `<h2>`).
-- Sound is off by default and only ever synthesised after the user unmutes.
-
-## Deploying to Vercel
-
-`vercel.json` already contains the SPA rewrite, so deep links like `/raid/lms` resolve on refresh.
-
-```bash
-# 1. Create the repo on GitHub (via the CLI, or make an empty one in the UI)
-gh repo create hunters-grimoire --public --source=. --remote=origin --push
-
-# …or, without the gh CLI:
-git remote add origin https://github.com/Rajkumar-17/hunters-grimoire.git
-git branch -M main
-git push -u origin main
-
-# 2. Deploy
-npm i -g vercel
-vercel            # link the project, accept the detected Vite preset
-vercel --prod
+```ts
+linkedin: NEEDS_URL,   // LinkedIn profile
+behance:  NEEDS_URL,   // Blender portfolio
+cgtrader: NEEDS_URL,   // the 2 published models
 ```
 
-Or import the repo at <https://vercel.com/new> — the Vite preset is detected automatically
-(`npm run build`, output `dist`). If you use the contact form, add `VITE_FORMSPREE_ENDPOINT` under
-**Settings → Environment Variables** and redeploy.
+Replace each `NEEDS_URL` with the URL string. Nothing else needs changing.
 
-After the domain is live, update `SITE.url` in `src/theme.ts` and the `Sitemap:` line in
-`public/robots.txt` so canonical URLs, OG tags and the sitemap point at the real host.
+Also worth replacing: `public/resume.pdf` whenever the resume is updated.
 
-## Before you publish
+## Stack
 
-- Replace `public/resume.pdf` — the committed file is a text placeholder.
-- Swap `SITE.url` for your production domain (see above).
+Vite · React 18 · TypeScript · Tailwind v4 · Framer Motion · lucide-react
+
+## Commands
+
+```bash
+npm install
+npm run dev        # dev server
+npm run build      # typecheck + production build
+npm run preview    # serve the build
+npm run typecheck  # tsc only
+```
+
+## Payload
+
+| Asset | Raw | Gzip |
+|---|---:|---:|
+| JS | 314 KB | **101 KB** |
+| CSS | 30 KB | **6.6 KB** |
+| HTML | 2.3 KB | 1.0 KB |
+
+React and Framer Motion account for nearly all of the JS. Well under the ~646 KB median for
+mobile pages, though a motion-library-free build would land considerably lower.
+
+## Accessibility
+
+- Skip link, semantic landmarks, visible focus rings on every interactive element.
+- Every motion primitive checks `prefers-reduced-motion` and renders its final state instead of
+  animating; a global CSS guard also collapses transition and animation durations.
+- The hero name is duplicated as a visually-hidden `<h1>` so the outline/fill layers never reach
+  assistive tech.
+- All ornament SVG is `aria-hidden`.
+
+## Deployment
+
+Static build, deploys free to Vercel as-is (`vercel.json` handles SPA rewrites). Netlify,
+Cloudflare Pages and GitHub Pages all work equally well.

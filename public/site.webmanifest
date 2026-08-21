@@ -1,17 +1,9 @@
 {
-  "name": "Rajkumar Gehlot — The Hunter's Grimoire",
-  "short_name": "Grimoire",
-  "description": "Portfolio of Rajkumar Gehlot, AI-Enabled Full-Stack Developer.",
+  "name": "Rajkumar Gehlot — Full-stack Engineer, Game Developer & 3D Artist",
+  "short_name": "Rajkumar Gehlot",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05030F",
-  "theme_color": "#05030F",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "background_color": "#F0ECE4",
+  "theme_color": "#F0ECE4",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

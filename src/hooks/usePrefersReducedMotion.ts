@@ -2,21 +2,17 @@ import { useEffect, useState } from 'react'
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
-function readPreference(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia(QUERY).matches
-}
-
-/** Live-updating `prefers-reduced-motion` reader. */
+/** Every motion primitive checks this and renders its final state instead. */
 export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState<boolean>(readPreference)
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(QUERY).matches,
+  )
 
   useEffect(() => {
-    const list = window.matchMedia(QUERY)
-    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches)
-    list.addEventListener('change', onChange)
-    setReduced(list.matches)
-    return () => list.removeEventListener('change', onChange)
+    const mql = window.matchMedia(QUERY)
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
   }, [])
 
   return reduced
