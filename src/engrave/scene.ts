@@ -25,8 +25,12 @@ export type Building = {
   h: number
   height: number
   seed: number
-  /** Roof ridge runs along the long side. */
+  /** Pitched roof — old town. Flat slabs read as modern. */
   roof: boolean
+  /** Mast or aerial on the roof — only appears in the newer districts. */
+  mast: boolean
+  /** 0 old town … 1 future city. Controls line weight and glazing. */
+  age: number
 }
 
 export type Tree = { kind: 'tree'; x: number; y: number; size: number; seed: number }
@@ -37,6 +41,13 @@ export type District = {
   name: string
   tag: string
   blurb: string
+  /**
+   * 0 = old town, 1 = far future. Drives built form: the low pitched roofs
+   * and heavy woodland of the harbour give way to towers and masts as the
+   * plate runs north-east, so the pen-and-paper to AI arc is carried by the
+   * architecture instead of being spelled out in a timeline.
+   */
+  age: number
   /** Cell coordinates of the district centre. */
   cx: number
   cy: number
@@ -70,6 +81,7 @@ export const districts: District[] = [
     cx: 14,
     cy: 30,
     seed: 11,
+    age: 0.48,
     sites: [
       { id: 'lms', label: 'Loan Management System', x: 10, y: 26, project: byId('lms'), kind: 'project' },
       { id: 'ascend-staff', label: 'Ascend Staff', x: 19, y: 27, project: byId('ascend-staff'), kind: 'project' },
@@ -87,6 +99,7 @@ export const districts: District[] = [
     cx: 34,
     cy: 11,
     seed: 29,
+    age: 1,
     sites: [
       { id: 'hr-portal', label: 'HR Portal', x: 31, y: 8, project: byId('hr-portal'), kind: 'project' },
       { id: 'ocr', label: 'OCR & extraction', x: 38, y: 12, kind: 'place' },
@@ -102,6 +115,7 @@ export const districts: District[] = [
     cx: 30,
     cy: 44,
     seed: 47,
+    age: 0.26,
     sites: [
       { id: 'monster-chase', label: 'Monster Chase', x: 27, y: 41, project: byId('monster-chase'), kind: 'project' },
       { id: 'virtual-earth', label: 'Virtual Earth', x: 34, y: 47, project: byId('virtual-earth'), kind: 'project' },
@@ -112,14 +126,14 @@ export const districts: District[] = [
     name: 'Blender Highlands',
     tag: '3D & modelling',
     blurb:
-      'Modelling in Blender, published as commercial assets. Two models on CGTrader, a portfolio on Behance, and Three.js experiments bringing it into the browser.',
+      'Modelling in Blender, published as commercial assets. Two models on CGTrader, a portfolio on Behance, modelled for people who actually build with them.',
     cx: 49,
     cy: 22,
     seed: 63,
+    age: 0.78,
     sites: [
       { id: 'cgtrader', label: 'CGTrader', x: 46, y: 19, kind: 'place' },
       { id: 'behance', label: 'Behance', x: 53, y: 22, kind: 'place' },
-      { id: 'basic-scene', label: 'Three.js scene', x: 47, y: 26, kind: 'place' },
     ],
   },
   {
@@ -130,6 +144,7 @@ export const districts: District[] = [
     cx: 48,
     cy: 47,
     seed: 83,
+    age: 0.6,
     sites: toolset.map((g, i) => {
       const a = (i / toolset.length) * Math.PI * 2
       return {
@@ -151,6 +166,7 @@ export const districts: District[] = [
     cx: 13,
     cy: 50,
     seed: 97,
+    age: 0,
     sites: [
       { id: 'about', label: 'About', x: 11, y: 48, kind: 'home' },
       { id: 'contact', label: 'Get in touch', x: 16, y: 52, kind: 'home' },
@@ -222,23 +238,29 @@ export function buildProps(): Prop[] {
   const props: Prop[] = []
 
   for (const d of districts) {
-    const count = 16 + Math.round(rand(d.seed, 1) * 10)
+    // Newer districts are denser and taller; the old town sprawls low.
+    const count = 16 + Math.round(rand(d.seed, 1) * 10 + d.age * 14)
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + noise(d.seed, i) * 0.5
-      const dist = 1.4 + rand(d.seed, i * 3) * 5.2
+      const dist = 1.4 + rand(d.seed, i * 3) * (5.2 + d.age * 1.4)
+      const tall = rand(d.seed, i * 11)
       props.push({
         kind: 'building',
         x: d.cx + Math.cos(a) * dist,
         y: d.cy + Math.sin(a) * dist,
-        w: 1 + rand(d.seed, i * 5) * 1.5,
-        h: 1 + rand(d.seed, i * 7) * 1.5,
-        height: 0.7 + rand(d.seed, i * 11) * 1.6,
+        w: 1 + rand(d.seed, i * 5) * (1.5 - d.age * 0.6),
+        h: 1 + rand(d.seed, i * 7) * (1.5 - d.age * 0.6),
+        // towers only really appear once the district is modern
+        height: 0.7 + tall * 1.6 + d.age * d.age * tall * 7,
         seed: d.seed * 13 + i,
-        roof: rand(d.seed, i * 17) > 0.35,
+        roof: rand(d.seed, i * 17) > 0.35 + d.age * 0.6,
+        mast: d.age > 0.55 && rand(d.seed, i * 23) > 0.62,
+        age: d.age,
       })
     }
 
-    const trees = 26 + Math.round(rand(d.seed, 2) * 16)
+    // Woodland thins as the city takes over.
+    const trees = Math.round((26 + rand(d.seed, 2) * 16) * (1 - d.age * 0.72))
     for (let i = 0; i < trees; i++) {
       const a = rand(d.seed + 5, i * 3) * Math.PI * 2
       const dist = 5.5 + rand(d.seed + 5, i * 7) * 5
@@ -252,11 +274,15 @@ export function buildProps(): Prop[] {
     }
   }
 
-  // scattered copses in open country, kept clear of the settlements
+  // Scattered copses in open country, kept clear of the settlements. Density
+  // falls off towards the north-east so the countryside itself ages with the
+  // districts rather than stopping abruptly at their edges.
   for (let i = 0; i < 260; i++) {
     const x = rand(303, i * 3) * GRID
     const y = rand(707, i * 5) * GRID
     if (districts.some((d) => Math.hypot(d.cx - x, d.cy - y) < 9)) continue
+    const modernity = (x / GRID) * 0.5 + (1 - y / GRID) * 0.5
+    if (rand(511, i) < modernity * 0.75) continue
     props.push({ kind: 'tree', x, y, size: 16 + rand(909, i) * 14, seed: i * 37 })
   }
 

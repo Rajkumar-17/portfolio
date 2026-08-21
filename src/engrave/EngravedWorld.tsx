@@ -18,9 +18,21 @@ import { buildFields, buildProps, districts, districtById, GRID, roads } from '.
  * from hatching density, which is what separates an engraved landscape from a
  * flat vector illustration.
  */
-export function EngravedWorld() {
+export function EngravedWorld({ zoom }: { zoom: number }) {
   const fields = useMemo(buildFields, [])
   const props = useMemo(buildProps, [])
+
+  /**
+   * Level of detail. Every stroke scales with the camera transform, so without
+   * this the hatching collapses into grey mush when zoomed out and the burin
+   * lines fatten into slabs when zoomed in. Line weight is therefore divided
+   * back out by the zoom (clamped, so it never disappears), and the finest
+   * passes drop out entirely below the zoom where they stop being readable.
+   */
+  const k = Math.min(3.2, Math.max(0.75, 1 / Math.max(zoom, 0.001)))
+  const showHatch = zoom > 0.3
+  const showTrees = zoom > 0.24
+  const showDetail = zoom > 0.52
 
   return (
     <g className="engraving">
@@ -37,17 +49,19 @@ export function EngravedWorld() {
                 fillOpacity={f.tone === 2 ? 0.62 : f.tone === 1 ? 0.36 : 0.15}
                 stroke="var(--c-ink)"
                 strokeOpacity="0.62"
-                strokeWidth="1.3"
+                strokeWidth={1.1 * k}
               />
-              <path
-                d={
-                  f.orient === 0
-                    ? hatchQuad(q, Math.round(rows), f.seed)
-                    : crossHatch(q, Math.round(rows))
-                }
-                strokeOpacity={f.tone === 2 ? 0.72 : f.tone === 1 ? 0.5 : 0.3}
-                strokeWidth="1.05"
-              />
+              {showHatch && (
+                <path
+                  d={
+                    f.orient === 0
+                      ? hatchQuad(q, Math.round(rows), f.seed)
+                      : crossHatch(q, Math.round(rows))
+                  }
+                  strokeOpacity={f.tone === 2 ? 0.72 : f.tone === 1 ? 0.5 : 0.3}
+                  strokeWidth={0.85 * k}
+                />
+              )}
             </g>
           )
         })}
@@ -68,8 +82,8 @@ export function EngravedWorld() {
           const d = `M ${pa.x} ${pa.y} Q ${mid.x} ${mid.y} ${pb.x} ${pb.y}`
           return (
             <g key={`r-${i}`}>
-              <path d={d} strokeWidth="13" stroke="var(--c-paper)" strokeOpacity="0.95" />
-              <path d={d} strokeWidth="1.6" strokeDasharray="2 7" />
+              <path d={d} strokeWidth={11 * k} stroke="var(--c-paper)" strokeOpacity="0.95" />
+              <path d={d} strokeWidth={1.4 * k} strokeDasharray={`${2 * k} ${7 * k}`} />
             </g>
           )
         })}
@@ -79,10 +93,10 @@ export function EngravedWorld() {
       <g strokeLinejoin="round" strokeLinecap="round">
         {props.map((p, i) =>
           p.kind === 'building' ? (
-            <BuildingMark key={`p-${i}`} {...p} />
-          ) : (
-            <TreeMark key={`p-${i}`} {...p} />
-          ),
+            <BuildingMark key={`p-${i}`} {...p} k={k} detail={showDetail} />
+          ) : showTrees ? (
+            <TreeMark key={`p-${i}`} {...p} k={k} detail={showDetail} />
+          ) : null,
         )}
       </g>
 
@@ -133,6 +147,10 @@ function BuildingMark({
   height,
   seed,
   roof,
+  mast,
+  age,
+  k,
+  detail,
 }: {
   x: number
   y: number
@@ -141,31 +159,79 @@ function BuildingMark({
   height: number
   seed: number
   roof: boolean
+  mast: boolean
+  age: number
+  k: number
+  detail: boolean
 }) {
   const { top, left, right } = box(x, y, w, h, height)
+  // Storeys read as glazing bands; a tower gets more of them than a cottage.
+  const storeys = Math.max(3, Math.round(height * 2.4))
+  const apex = iso({ x: x + w / 2, y: y + h / 2, z: height })
 
   return (
-    <g stroke="var(--c-ink)" strokeWidth="1.35">
+    <g stroke="var(--c-ink)" strokeWidth={1.15 * k}>
       {/* shadowed faces carry heavier hatching than the lit roof */}
       <polygon points={poly(left)} fill="var(--c-paper)" strokeOpacity="0.95" />
-      <path d={hatchQuad(left, 7, seed)} strokeOpacity="0.7" strokeWidth="0.9" />
+      {detail && (
+        <path
+          d={hatchQuad(left, age > 0.55 ? storeys : 7, seed)}
+          strokeOpacity="0.7"
+          strokeWidth={0.8 * k}
+        />
+      )}
       <polygon points={poly(right)} fill="var(--c-paper)" strokeOpacity="0.95" />
-      <path d={hatchQuad(right, 5, seed + 3)} strokeOpacity="0.42" strokeWidth="0.9" />
+      {detail && (
+        <path
+          d={hatchQuad(right, age > 0.55 ? storeys : 5, seed + 3)}
+          strokeOpacity="0.42"
+          strokeWidth={0.8 * k}
+        />
+      )}
       <polygon points={poly(top)} fill="var(--c-paper)" strokeOpacity="0.95" />
-      {roof && <path d={crossHatch(top, 5)} strokeOpacity="0.5" strokeWidth="0.85" />}
+      {roof && detail && <path d={crossHatch(top, 5)} strokeOpacity="0.5" strokeWidth={0.8 * k} />}
+
+      {/* aerials and masts — the skyline tell of the newer districts */}
+      {mast && (
+        <g strokeOpacity="0.8" strokeWidth={1 * k}>
+          <path d={`M ${apex.x} ${apex.y} L ${apex.x} ${apex.y - 26 - age * 22}`} />
+          {detail && (
+            <path
+              d={`M ${apex.x - 5} ${apex.y - 20 - age * 16} L ${apex.x + 5} ${apex.y - 20 - age * 16}`}
+              strokeOpacity="0.6"
+            />
+          )}
+        </g>
+      )}
     </g>
   )
 }
 
-function TreeMark({ x, y, size, seed }: { x: number; y: number; size: number; seed: number }) {
+function TreeMark({
+  x,
+  y,
+  size,
+  seed,
+  k,
+  detail,
+}: {
+  x: number
+  y: number
+  size: number
+  seed: number
+  k: number
+  detail: boolean
+}) {
   const p = iso({ x, y })
   const t = treeShape(p.x, p.y, size, seed)
 
   return (
-    <g stroke="var(--c-ink)" strokeWidth="1.2">
-      <path d={t.trunk} strokeOpacity="0.85" />
-      <path d={t.canopy} fill="var(--c-paper)" strokeOpacity="0.9" />
-      <path d={t.shade} strokeOpacity="0.55" strokeWidth="0.85" />
+    <g stroke="var(--c-ink)" strokeWidth={1 * k}>
+      {detail && <path d={t.trunk} strokeOpacity="0.85" />}
+      <path d={t.canopy} fill="var(--c-field)" fillOpacity="0.5" strokeOpacity="0.9" />
+      {/* the shade pass is what stops a canopy reading as a blank disc, so it
+          survives even at the coarsest level of detail */}
+      <path d={t.shade} strokeOpacity={detail ? 0.55 : 0.4} strokeWidth={0.75 * k} />
     </g>
   )
 }

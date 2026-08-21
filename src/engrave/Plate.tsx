@@ -6,11 +6,21 @@ import { EngravedWorld } from './EngravedWorld'
 import { Crest } from './Crest'
 import { useCamera } from './useCamera'
 import { Ledger, type Selection } from './Ledger'
+import { BoundaryFog } from './BoundaryFog'
 
 /**
  * The plate: one engraved world, panned and zoomed. This is the whole site —
  * there is no page scrolling behind it.
  */
+/** Width of the ledger panel at the current breakpoint; 0 while it is a bottom sheet. */
+function ledgerWidth(): number {
+  if (typeof window === 'undefined') return 0
+  const w = window.innerWidth
+  if (w >= 1024) return 480
+  if (w >= 640) return 416
+  return 0
+}
+
 export function Plate({ revealed }: { revealed: boolean }) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const cam = useCamera(viewportRef)
@@ -22,7 +32,7 @@ export function Plate({ revealed }: { revealed: boolean }) {
   const openDistrict = useCallback(
     (district: District) => {
       const p = iso({ x: district.cx, y: district.cy })
-      cam.focus(p.x + cam.offset.x + 260, p.y + cam.offset.y, 0.5)
+      cam.focus(p.x + cam.offset.x, p.y + cam.offset.y, 0.5, ledgerWidth())
       setSelection({ type: 'district', district })
     },
     [cam],
@@ -32,7 +42,7 @@ export function Plate({ revealed }: { revealed: boolean }) {
     (site: Site, district: District) => {
       if (cam.wasPanned()) return
       const p = iso({ x: site.x, y: site.y })
-      cam.focus(p.x + cam.offset.x + 320, p.y + cam.offset.y, 0.95)
+      cam.focus(p.x + cam.offset.x, p.y + cam.offset.y, 0.95, ledgerWidth())
       setSelection({ type: 'site', site, district })
     },
     [cam],
@@ -73,7 +83,7 @@ export function Plate({ revealed }: { revealed: boolean }) {
             aria-label="Map of Rajkumar Gehlot's work"
           >
             <g transform={`translate(${cam.offset.x} ${cam.offset.y})`}>
-              <EngravedWorld />
+              <EngravedWorld zoom={cam.zoom} />
 
               {showCrests &&
                 districts.map((d) =>
@@ -88,6 +98,8 @@ export function Plate({ revealed }: { revealed: boolean }) {
                 )}
 
             </g>
+
+            <BoundaryFog w={cam.offset.w} h={cam.offset.h} />
           </svg>
         </motion.div>
       </div>

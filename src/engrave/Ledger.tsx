@@ -184,7 +184,6 @@ function PlaceSheet({ site, district }: { site: Site; district: District }) {
   const copy: Record<string, string> = {
     cgtrader: 'Two models published as commercial assets on CGTrader.',
     behance: 'The Blender portfolio — renders, studies and finished pieces.',
-    'basic-scene': 'A Three.js experiment: modelled work brought into the browser.',
     ocr: 'OCR-based document parsing across loan files. Extraction workflows that took manual review out of internal processing entirely.',
     n8n: 'Workflow automation with n8n, plus cron jobs and backend schedulers running recurring operations unattended.',
   }

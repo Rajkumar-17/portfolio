@@ -12,7 +12,7 @@ export type Camera = {
   zoom: number
   /** Plate-space offset applied to the drawing so nothing sits at negative x. */
   offset: { x: number; y: number; w: number; h: number }
-  focus: (x: number, y: number, z?: number) => void
+  focus: (x: number, y: number, z?: number, insetRight?: number) => void
   fitAll: () => void
   nudgeZoom: (factor: number, ox?: number, oy?: number) => void
   bind: {
@@ -76,11 +76,15 @@ export function useCamera(viewportRef: React.RefObject<HTMLElement | null>): Cam
     [offset.w, offset.h, scale, size, tx, ty],
   )
 
-  /** Centre a plate-space point (already offset) on screen. */
+  /**
+   * Centre a plate-space point on screen. `insetRight` is the width of any
+   * panel covering the right edge, so the target lands in the middle of what
+   * the visitor can actually see rather than behind the ledger.
+   */
   const focus = useCallback(
-    (px: number, py: number, z = 0.72) => {
+    (px: number, py: number, z = 0.72, insetRight = 0) => {
       const { w, h } = size()
-      apply(w / 2 - px * z, h / 2 - py * z, z)
+      apply((w - insetRight) / 2 - px * z, h / 2 - py * z, z)
     },
     [apply, size],
   )
