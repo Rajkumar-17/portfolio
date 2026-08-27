@@ -9,3 +9,5 @@ dist-ssr
 .idea
 .env
 .env.local
+tsconfig.tsbuildinfo
+.vercel

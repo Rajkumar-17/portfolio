@@ -1,89 +1,106 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { profile } from '../data/content'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { WireCube } from '../motion/WireCube'
 
 /**
- * The overture. Title on bare paper, then the sheet lifts away to leave the
- * plate beneath.
+ * The overture. Name on a bare field, then the curtain lifts to leave the page
+ * beneath.
  *
- * The map is already mounted and painted behind this, so nothing is being
- * waited on — this is a curtain, not a loading screen, and it can be skipped
- * at any point without losing anything.
+ * The page is already mounted and painted behind this, so nothing is being
+ * waited on — this is a curtain, not a loading screen, and it can be skipped at
+ * any point without losing anything. Under reduced motion it never shows.
  */
-export function Overture({ onOpen }: { onOpen: () => void }) {
+export function Overture({ onDone }: { onDone: () => void }) {
   const reduced = usePrefersReducedMotion()
   const [open, setOpen] = useState(reduced)
 
+  /* The page below waits on this to start its own entrance, so the name and
+     the cube resolve as the curtain clears rather than behind it. */
+  useEffect(() => {
+    if (open) onDone()
+  }, [open, onDone])
+
   useEffect(() => {
     if (reduced) {
-      onOpen()
+      setOpen(true)
       return
     }
-    const t = setTimeout(() => {
-      setOpen(true)
-      onOpen()
-    }, 3400)
+    const t = setTimeout(() => setOpen(true), 1400)
     return () => clearTimeout(t)
-  }, [reduced, onOpen])
+  }, [reduced])
 
-  const skip = () => {
-    setOpen(true)
-    onOpen()
-  }
+  /* Hold the page still underneath so a stray scroll doesn't move what the
+     curtain is covering. Released the moment it lifts. */
+  useEffect(() => {
+    if (open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [open])
 
   return (
     <AnimatePresence>
       {!open && (
         <motion.div
-          className="paper-grain fixed inset-0 z-[60] cursor-pointer bg-paper"
-          onClick={skip}
-          exit={{ opacity: 0, filter: 'blur(3px)' }}
-          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-50 cursor-pointer bg-paper"
+          onClick={() => setOpen(true)}
+          role="button"
+          tabIndex={0}
+          aria-label="Skip intro"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') setOpen(true)
+          }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="laid-lines flex h-full flex-col items-center justify-center px-8 text-center">
+          <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+            <WireCube start className="mb-8 h-16 w-16" />
+
             <motion.p
-              className="plate-label-sm text-ink-3"
+              className="label text-ink-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.15 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
             >
               {profile.location}
             </motion.p>
 
-            <motion.h1
-              className="mt-7 font-display text-[clamp(2.5rem,7.5vw,5.5rem)] leading-[1.02] tracking-[0.04em] text-ink"
-              initial={{ opacity: 0, y: 14 }}
+            <motion.p
+              className="text-display mt-5 font-bold text-ink"
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              style={{ textTransform: 'uppercase' }}
+              transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
               {profile.name}
-            </motion.h1>
+            </motion.p>
 
             <motion.div
-              className="burin-rule mt-8 w-full max-w-md"
+              className="mt-7 h-px w-full max-w-xs origin-center bg-line"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 1.6, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             />
 
             <motion.p
-              className="plate-label mt-8 text-ink-2"
+              className="mt-7 text-sm text-ink-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1.2, delay: 1.25 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
             >
-              {profile.roles.join(' · ')}
+              {profile.title}
             </motion.p>
 
             <motion.p
-              className="plate-label-sm absolute bottom-12 text-ink-3"
+              className="label absolute bottom-12 text-ink-3"
               initial={{ opacity: 0 }}
-              animate={{ opacity: [0, 1, 0.45, 1] }}
-              transition={{ duration: 2.4, delay: 1.9, times: [0, 0.3, 0.65, 1] }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.95 }}
             >
-              Enter the map
+              Scroll
             </motion.p>
           </div>
         </motion.div>

@@ -1,49 +1,72 @@
 @import 'tailwindcss';
 
 /* =================================================================
-   PLATE
-   The site is one copperplate engraving on laid paper. A single
-   committed palette — no theme switching — because an engraving that
-   can be recoloured stops reading as a printed plate.
+   The shell is 1440px; the reading column never exceeds 65ch. Width
+   is spent on structure — rules, grids, bands — not on line length.
    ================================================================= */
 
 @theme {
   --color-paper: var(--c-paper);
-  --color-paper-2: var(--c-paper-2);
+  --color-raised: var(--c-raised);
   --color-ink: var(--c-ink);
   --color-ink-2: var(--c-ink-2);
   --color-ink-3: var(--c-ink-3);
   --color-line: var(--c-line);
-  --color-line-strong: var(--c-line-strong);
-  --color-seal: var(--c-seal);
-  --color-field: var(--c-field);
-  --color-neon: var(--c-neon);
-  --color-neon-2: var(--c-neon-2);
-  --color-awning: var(--c-awning);
+  --color-accent: var(--c-accent);
 
-  --font-display: 'EB Garamond', 'Sabon LT Std', 'Times New Roman', Times, serif;
-  --font-sans: 'EB Garamond', 'Sabon LT Std', 'Times New Roman', Times, serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Frame widths. `shell` is the outer bound, `measure` the prose cap. */
+  --container-shell: 90rem;
+  --container-measure: 65ch;
+
+  --text-display: clamp(2.5rem, 4.6vw, 4.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-section: clamp(1.5rem, 2.4vw, 2.25rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.025em;
+
+  --text-lede: clamp(1.0625rem, 1.15vw, 1.25rem);
+  --text-lede--line-height: 1.6;
 }
 
 @layer base {
   :root {
-    --c-paper: #f3edde;
-    --c-paper-2: #ebe3cf;
-    --c-ink: #3a3427;
-    --c-ink-2: #5f563f;
-    --c-ink-3: #8d8268;
-    --c-line: rgb(58 52 39 / 0.22);
-    --c-line-strong: rgb(58 52 39 / 0.5);
-    --c-seal: #a8433c;
-    --c-field: #c6b996;
+    --c-paper: #fafaf9;
+    --c-raised: #ffffff;
+    --c-ink: #18181b;
+    --c-ink-2: #52525b;
+    --c-ink-3: #8b8b94;
+    --c-line: #e4e4e7;
+    --c-accent: #b45309;
+    color-scheme: light dark;
+  }
 
-    /* The far north-east of the plate has been rebuilt in the present day and
-       lit accordingly. Kept just desaturated enough to sit on parchment. */
-    --c-neon: #0f9fb5;
-    --c-neon-2: #cc3f7e;
-    /* Market awnings. */
-    --c-awning: #b3543f;
-    color-scheme: light;
+  /* Amber-700 fails contrast on a dark ground; 500 clears it. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --c-paper: #0e0e10;
+      --c-raised: #17171a;
+      --c-ink: #f4f4f5;
+      --c-ink-2: #a1a1aa;
+      --c-ink-3: #71717a;
+      --c-line: #27272a;
+      --c-accent: #f59e0b;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    --c-paper: #0e0e10;
+    --c-raised: #17171a;
+    --c-ink: #f4f4f5;
+    --c-ink-2: #a1a1aa;
+    --c-ink-3: #71717a;
+    --c-line: #27272a;
+    --c-accent: #f59e0b;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,83 +79,78 @@
     }
   }
 
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
+  html {
+    /* Fluid root: every em-based size scales with the viewport for free. */
+    font-size: clamp(16px, 1.1vw, 19px);
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
     background-color: var(--c-paper);
     color: var(--c-ink);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: var(--c-seal);
+    background-color: var(--c-ink);
     color: var(--c-paper);
   }
 
   :focus-visible {
-    outline: 1px solid var(--c-seal);
+    outline: 2px solid var(--c-accent);
     outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
 /* -----------------------------------------------------------------
-   Laid paper. Turbulence gives the fibre; the ruled lines give the
-   'laid' chain marks you see when you hold old paper to the light.
+   Instrumentation type. Every label, ID, badge and chip is mono —
+   metadata should read as a readout, not as prose.
    ----------------------------------------------------------------- */
-@utility paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  background-repeat: repeat;
+@utility label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-@utility laid-lines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgb(58 52 39 / 0.028) 0 1px,
-    transparent 1px 4px
-  );
+/* The page gutter, matched to the fluid shell. */
+@utility gutter {
+  padding-inline: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 /* -----------------------------------------------------------------
-   Engraved caption type: wide-tracked small caps, the voice used for
-   every label on the plate.
+   Wireframe → rendered, applied to type. The name arrives as an
+   outline and the fill floods in, the same way the cube resolves.
    ----------------------------------------------------------------- */
-@utility plate-label {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  font-size: 0.72rem;
-  line-height: 1.5;
+.wire-type {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--c-ink);
+  transition:
+    color 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-text-stroke-color 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility plate-label-sm {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 0.625rem;
-  line-height: 1.5;
+.wire-type.is-rendered {
+  color: var(--c-ink);
+  -webkit-text-stroke-color: transparent;
 }
 
-/* A hairline rule that reads as a burin stroke rather than a CSS border. */
-@utility burin-rule {
-  background-image: linear-gradient(
-    to right,
-    transparent,
-    var(--c-line-strong) 12%,
-    var(--c-line-strong) 88%,
-    transparent
-  );
-  height: 1px;
-}
-
-.engraving text {
-  paint-order: stroke fill;
-  stroke: var(--c-paper);
-  stroke-width: 4px;
-  stroke-linejoin: round;
+/* Killing the transition duration doesn't change the starting colour,
+   so reduced motion needs the finished state stated outright. */
+@media (prefers-reduced-motion: reduce) {
+  .wire-type {
+    color: var(--c-ink);
+    -webkit-text-stroke-color: transparent;
+  }
 }

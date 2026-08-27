@@ -10,11 +10,11 @@ export const NEEDS_URL = null
 
 export const profile = {
   name: 'Rajkumar Gehlot',
-  /** Read in the first 50ms — kept as plain text, never animated in. */
-  roles: ['Full-stack engineer', 'Game developer', '3D artist'],
+  /** The headline title. What a recruiter screens on. */
+  title: 'Software Development Engineer',
+  /** The range underneath it — secondary to the title, never competing with it. */
+  roles: ['Backend systems', 'Unity games', 'Blender 3D'],
   location: 'Jaipur, India',
-  available: true,
-  availability: 'Available for freelance',
   /** The value proposition. One breath, concrete nouns, no adjectives. */
   proposition:
     'I ship production backends — Node, Postgres, Redis, BullMQ — for a lending platform handling KYC, payments and document pipelines. I also build games in Unity and model in Blender.',

@@ -1,45 +1,38 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Overture } from './intro/Overture'
-import { Graticule } from './survey/Graticule'
-import { SurveyMap } from './survey/SurveyMap'
-import { Compass } from './survey/Compass'
-import { SectionBar } from './survey/SectionBar'
-import { Sheet } from './survey/Sheet'
-import { profile } from './data/content'
-import type { SectionId } from './survey/sections'
+import { ScrollProgress } from './motion/ScrollProgress'
+import { Rail } from './site/Rail'
+import { Work } from './site/Work'
+import { Skills } from './site/Skills'
+import { Contact } from './site/Contact'
 
+/**
+ * A 1440px shell holding a two-column grid: the identity rail sticks on the
+ * left, the content scrolls past it on the right. The contact band breaks the
+ * shell and inverts, so the page ends on a floor rather than trailing off.
+ *
+ * `entered` only gates the rail's entrance, never its content.
+ */
 export default function App() {
-  const [open, setOpen] = useState<SectionId | null>(null)
+  const [entered, setEntered] = useState(false)
+  const handleDone = useCallback(() => setEntered(true), [])
 
   return (
-    <div className="paper-grain fixed inset-0 bg-paper">
-      <div className="laid-lines absolute inset-0">
-        <Graticule
-          corner={
-            <button type="button" className="plate-label text-left leading-[1.15] text-ink">
-              Me
-              <br />
-              nu
-              <span className="mt-1 block h-px w-7 bg-ink/60" />
-            </button>
-          }
-          title={
-            <h1
-              className="font-display text-2xl leading-none tracking-[0.14em] text-ink sm:text-4xl"
-              style={{ textTransform: 'uppercase' }}
-            >
-              {profile.name}
-            </h1>
-          }
-          north={<Compass size={92} />}
-          footer={<SectionBar active={open} onPick={setOpen} />}
-        >
-          <SurveyMap active={open} onOpen={setOpen} />
-        </Graticule>
+    <>
+      <Overture onDone={handleDone} />
+      <ScrollProgress />
+
+      <div className="gutter mx-auto max-w-shell">
+        <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 xl:gap-24">
+          <Rail start={entered} />
+          <main className="lg:py-8">
+            <Work />
+            <Skills />
+          </main>
+        </div>
       </div>
 
-      <Sheet id={open} onClose={() => setOpen(null)} />
-      <Overture onOpen={() => {}} />
-    </div>
+      <Contact />
+    </>
   )
 }
