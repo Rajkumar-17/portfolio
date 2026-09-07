@@ -1,13 +1,16 @@
+import { useId } from 'react'
 import { motion, type Variants } from 'motion/react'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { EASE } from './Reveal'
 
 /**
- * Blender's default cube, in isometric projection.
+ * Blender's default cube, in isometric projection — now lit like a hologram.
  *
  * Nine visible edges stroke on one at a time, the corner vertices pop, then two
  * faces resolve to a translucent fill — the wireframe-to-rendered idea the rest
- * of the page borrows. Purely decorative, so it is hidden from assistive tech.
+ * of the page borrows. Edges run cyan, vertices magenta, and both sit under an
+ * SVG blur bloom so the thing reads as projected light rather than as line art.
+ * Purely decorative, so it is hidden from assistive tech.
  *
  * Geometry: a regular hexagon (the silhouette) plus the three-spoke Y where the
  * near corner projects onto the centre.
@@ -54,6 +57,9 @@ const edgeVariants: Variants = {
 
 export function WireCube({ start, className }: { start: boolean; className?: string }) {
   const reduced = usePrefersReducedMotion()
+  /* Two cubes are on the page at once (overture and rail), so the filter needs
+     an id of its own in each or the second one references the first's. */
+  const uid = useId().replace(/:/g, '')
   const show = reduced || start
 
   return (
@@ -64,14 +70,27 @@ export function WireCube({ start, className }: { start: boolean; className?: str
       transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
     >
       <svg viewBox="0 0 200 200" fill="none" className="h-full w-full">
+        <defs>
+          {/* The bloom. Blur a copy of the stroke and lay the crisp line back
+              over it — one filter, applied to the whole lit group. */}
+          <filter id={`${uid}-bloom`} x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
         {/* Faces last in paint order would cover the edges, so they go first. */}
         {FACES.map((face, i) => (
           <motion.polygon
             key={`face-${i}`}
             points={poly(face)}
-            fill="var(--c-ink)"
+            fill={i === 0 ? 'var(--c-accent)' : 'var(--c-accent-2)'}
             initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: show ? (i === 0 ? 0.07 : 0.035) : 0 }}
+            animate={{ opacity: show ? (i === 0 ? 0.16 : 0.09) : 0 }}
             transition={{ duration: 0.9, delay: reduced ? 0 : 1.15, ease: EASE }}
           />
         ))}
@@ -80,9 +99,10 @@ export function WireCube({ start, className }: { start: boolean; className?: str
           variants={{ show: { transition: { staggerChildren: reduced ? 0 : 0.09 } } }}
           initial="hidden"
           animate={show ? 'show' : 'hidden'}
-          stroke="var(--c-ink)"
-          strokeWidth={1.25}
+          stroke="var(--c-accent-2)"
+          strokeWidth={1.5}
           strokeLinecap="round"
+          filter={`url(#${uid}-bloom)`}
         >
           {EDGES.map(([[x1, y1], [x2, y2]], i) => (
             <motion.line
@@ -92,7 +112,7 @@ export function WireCube({ start, className }: { start: boolean; className?: str
               x2={x2}
               y2={y2}
               variants={reduced ? undefined : edgeVariants}
-              opacity={0.55}
+              opacity={0.85}
             />
           ))}
         </motion.g>
@@ -103,10 +123,11 @@ export function WireCube({ start, className }: { start: boolean; className?: str
             key={`vert-${i}`}
             cx={cx}
             cy={cy}
-            r={2}
+            r={2.5}
             fill="var(--c-accent)"
+            filter={`url(#${uid}-bloom)`}
             initial={reduced ? false : { opacity: 0, scale: 0 }}
-            animate={{ opacity: show ? 0.8 : 0, scale: show ? 1 : 0 }}
+            animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0 }}
             transition={{
               duration: 0.4,
               delay: reduced ? 0 : 1.05 + i * 0.05,

@@ -1,8 +1,10 @@
 @import 'tailwindcss';
 
 /* =================================================================
-   The shell is 1440px; the reading column never exceeds 65ch. Width
-   is spent on structure — rules, grids, bands — not on line length.
+   Night city, 1995. The shell is still 1440px and the reading column
+   still caps at 65ch — the structure did not change, the light did.
+   Everything here is neon on a black ground: magenta signage, cyan
+   readouts, a CRT laid over the top of the whole page.
    ================================================================= */
 
 @theme {
@@ -13,9 +15,14 @@
   --color-ink-3: var(--c-ink-3);
   --color-line: var(--c-line);
   --color-accent: var(--c-accent);
+  --color-accent-2: var(--c-accent-2);
+  --color-alert: var(--c-alert);
 
+  /* Prose stays humanist so paragraphs remain readable; the display face
+     is the angular techno cut, and it carries the whole theme. */
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial,
     sans-serif;
+  --font-display: 'Chakra Petch', 'Chakra Petch Fallback', var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Frame widths. `shell` is the outer bound, `measure` the prose cap. */
@@ -24,49 +31,76 @@
 
   --text-display: clamp(2.5rem, 4.6vw, 4.5rem);
   --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.02em;
 
   --text-section: clamp(1.5rem, 2.4vw, 2.25rem);
   --text-section--line-height: 1.1;
-  --text-section--letter-spacing: -0.025em;
+  --text-section--letter-spacing: -0.015em;
 
   --text-lede: clamp(1.0625rem, 1.15vw, 1.25rem);
   --text-lede--line-height: 1.6;
 }
 
 @layer base {
+  /* ---------------------------------------------------------------
+     Night is the default, not the alternative. A cyberpunk plate has
+     one true state; the light palette below exists only so a forced
+     light preference gets a deliberate manga-print sheet rather than
+     an accidental one.
+     --------------------------------------------------------------- */
   :root {
-    --c-paper: #fafaf9;
+    --c-paper: #07070d;
+    --c-raised: #0e101c;
+    --c-ink: #e9f4ff;
+    --c-ink-2: #97a9c9;
+    --c-ink-3: #7288b3;
+    --c-line: #1d2340;
+    --c-accent: #ff2e88;
+    --c-accent-2: #22e0ff;
+    --c-alert: #ff5a3c;
+
+    /* Glow is a palette value, not an effect bolted on per component —
+       the print sheet zeroes these out and every glow goes with it. */
+    --c-glow: #ff2e88cc;
+    --c-glow-soft: #ff2e8840;
+    --c-glow-2: #22e0ffb3;
+    --c-split-r: #ff2e8899;
+    --c-split-c: #22e0ff99;
+
+    /* The CRT. Two fixed overlays, both tuned from here. */
+    --fx-scan: 0.45;
+    --fx-sweep: 0.05;
+    --fx-grid: #22e0ff1c;
+    --fx-vignette: #000000cc;
+
+    color-scheme: dark;
+  }
+
+  /* The daylight sheet: manga printing rather than neon signage. Ink on
+     bone, one hot magenta plate, no glow — a glow on paper is a smudge. */
+  :root[data-theme='light'] {
+    --c-paper: #f4f1ea;
     --c-raised: #ffffff;
-    --c-ink: #18181b;
-    --c-ink-2: #52525b;
-    --c-ink-3: #8b8b94;
-    --c-line: #e4e4e7;
-    --c-accent: #b45309;
-    color-scheme: light dark;
-  }
+    --c-ink: #101018;
+    --c-ink-2: #3f4152;
+    --c-ink-3: #6c6e80;
+    --c-line: #d8d4ca;
+    --c-accent: #d6006e;
+    --c-accent-2: #00708f;
+    --c-alert: #c22a12;
 
-  /* Amber-700 fails contrast on a dark ground; 500 clears it. */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      --c-paper: #0e0e10;
-      --c-raised: #17171a;
-      --c-ink: #f4f4f5;
-      --c-ink-2: #a1a1aa;
-      --c-ink-3: #71717a;
-      --c-line: #27272a;
-      --c-accent: #f59e0b;
-    }
-  }
+    --c-glow: transparent;
+    --c-glow-soft: transparent;
+    --c-glow-2: transparent;
+    --c-split-r: transparent;
+    --c-split-c: transparent;
 
-  :root[data-theme='dark'] {
-    --c-paper: #0e0e10;
-    --c-raised: #17171a;
-    --c-ink: #f4f4f5;
-    --c-ink-2: #a1a1aa;
-    --c-ink-3: #71717a;
-    --c-line: #27272a;
-    --c-accent: #f59e0b;
+    --fx-scan: 0.06;
+    --fx-sweep: 0;
+    --fx-grid: #10101814;
+    --fx-vignette: transparent;
+
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -83,6 +117,7 @@
     /* Fluid root: every em-based size scales with the viewport for free. */
     font-size: clamp(16px, 1.1vw, 19px);
     scroll-padding-top: 6rem;
+    background-color: var(--c-paper);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -91,23 +126,85 @@
     }
   }
 
+  /* The city grid sits in the background layer itself rather than in a
+     stacked pseudo-element, so nothing has to fight it for z-index. It
+     is attachment-fixed: the page scrolls, the grid holds still. */
   body {
     background-color: var(--c-paper);
+    background-image:
+      radial-gradient(ellipse 85% 65% at 50% 15%, transparent 45%, var(--fx-vignette) 100%),
+      linear-gradient(var(--fx-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--fx-grid) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      3.5rem 3.5rem,
+      3.5rem 3.5rem;
+    background-attachment: fixed;
     color: var(--c-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  /* CRT sweep: one soft band crawling down the tube, once every 7s. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    height: 45vh;
+    z-index: 99;
+    pointer-events: none;
+    opacity: var(--fx-sweep);
+    background: linear-gradient(to bottom, transparent, var(--c-accent-2), transparent);
+    animation: sweep 7s linear infinite;
+  }
+
+  /* Scanlines over everything, the overture included. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: var(--fx-scan);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      #00000059 2px 3px
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before {
+      display: none;
+    }
+  }
+
+  @keyframes sweep {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(240%);
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
   ::selection {
-    background-color: var(--c-ink);
+    background-color: var(--c-accent);
     color: var(--c-paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--c-accent);
+    outline: 2px solid var(--c-accent-2);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 0;
   }
 }
 
@@ -118,7 +215,7 @@
 @utility label {
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.4;
@@ -129,21 +226,87 @@
   padding-inline: clamp(1.5rem, 4vw, 2.5rem);
 }
 
+/* Cut corners. The one shape language the whole page shares — nothing
+   on this plate is a rounded pill any more. */
+@utility notch {
+  clip-path: polygon(0.7rem 0, 100% 0, 100% calc(100% - 0.7rem), calc(100% - 0.7rem) 100%, 0 100%, 0 0.7rem);
+}
+
+@utility notch-sm {
+  clip-path: polygon(0.4rem 0, 100% 0, 100% calc(100% - 0.4rem), calc(100% - 0.4rem) 100%, 0 100%, 0 0.4rem);
+}
+
+/* Targeting brackets on a container's corners. Purely drawn — no extra
+   elements, so it can be dropped on any positioned box. */
+@utility hud {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 0.85rem;
+    height: 0.85rem;
+    pointer-events: none;
+    border-color: var(--c-accent-2);
+    opacity: 0.55;
+  }
+
+  &::before {
+    top: 0;
+    left: 0;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+
+  &::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+}
+
+@utility neon {
+  text-shadow:
+    0 0 0.35em var(--c-glow-soft),
+    0 0 1.2em var(--c-glow-soft);
+}
+
+@utility neon-2 {
+  text-shadow:
+    0 0 0.35em var(--c-glow-2),
+    0 0 1.2em var(--c-glow-2);
+}
+
+/* A neon tube rather than a border — the box glows both sides of the line. */
+@utility tube {
+  box-shadow:
+    0 0 0.6rem -0.1rem var(--c-glow-soft),
+    inset 0 0 0.6rem -0.2rem var(--c-glow-soft);
+}
+
 /* -----------------------------------------------------------------
-   Wireframe → rendered, applied to type. The name arrives as an
-   outline and the fill floods in, the same way the cube resolves.
+   Wireframe → rendered, applied to type. The name arrives as a cyan
+   outline and resolves into a lit sign whose channels are a hair out
+   of register, the way a bad CRT lands red and blue either side.
    ----------------------------------------------------------------- */
 .wire-type {
   color: transparent;
-  -webkit-text-stroke: 1px var(--c-ink);
+  -webkit-text-stroke: 1px var(--c-accent-2);
   transition:
     color 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1),
     -webkit-text-stroke-color 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wire-type.is-rendered {
   color: var(--c-ink);
   -webkit-text-stroke-color: transparent;
+  text-shadow:
+    0.03em 0 var(--c-split-r),
+    -0.03em 0 var(--c-split-c),
+    0 0 0.7em var(--c-glow-soft);
 }
 
 /* Killing the transition duration doesn't change the starting colour,
@@ -152,5 +315,34 @@
   .wire-type {
     color: var(--c-ink);
     -webkit-text-stroke-color: transparent;
+  }
+}
+
+/* The sign flickers when you touch it. Held to one short burst so it
+   reads as a bad ballast, not as a broken page. */
+@media (prefers-reduced-motion: no-preference) {
+  .wire-type.is-rendered:hover {
+    animation: flicker 900ms steps(1, end);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8%,
+  24% {
+    opacity: 0.55;
+  }
+  14%,
+  30% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.3;
+  }
+  46% {
+    opacity: 1;
   }
 }

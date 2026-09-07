@@ -3,7 +3,13 @@
   "short_name": "Rajkumar Gehlot",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F0ECE4",
-  "theme_color": "#F0ECE4",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#07070D",
+  "theme_color": "#07070D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

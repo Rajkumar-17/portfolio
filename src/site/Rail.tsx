@@ -38,17 +38,22 @@ export function Rail({ start }: { start: boolean }) {
     >
       <Stagger delay={0.1}>
         <h1
-          className={`wire-type text-display font-bold ${rendered ? 'is-rendered' : ''}`}
+          className={`wire-type font-display text-display font-bold ${rendered ? 'is-rendered' : ''}`}
         >
           {profile.name}
         </h1>
 
-        <Item className="mt-5 text-lede font-medium text-ink-2">{profile.title}</Item>
-
-        <Item className="label mt-3 text-ink-3">
-          {profile.roles.join(' · ')}
+        <Item className="mt-5 font-display text-lede font-semibold tracking-wide text-accent-2 neon-2">
+          {profile.title}
         </Item>
-        <Item className="label mt-1.5 text-ink-3">{profile.location}</Item>
+
+        <Item className="label mt-4 text-ink-3">
+          {profile.roles.join(' / ')}
+        </Item>
+        <Item className="label mt-1.5 flex items-center gap-2 text-ink-3">
+          <span className="inline-block h-1.5 w-1.5 shrink-0 bg-alert" aria-hidden="true" />
+          {profile.location}
+        </Item>
 
         <Item className="mt-8 max-w-[42ch] leading-relaxed text-ink-2">
           {profile.proposition}
@@ -66,14 +71,14 @@ export function Rail({ start }: { start: boolean }) {
                   className="group flex items-center py-3"
                 >
                   <span
-                    className={`mr-4 h-px transition-all duration-300 group-hover:w-16 group-hover:bg-ink ${
-                      isActive ? 'w-16 bg-ink' : 'w-8 bg-ink-3'
+                    className={`mr-4 h-px transition-all duration-300 group-hover:w-16 group-hover:bg-accent-2 ${
+                      isActive ? 'w-16 bg-accent-2' : 'w-8 bg-ink-3'
                     }`}
                     aria-hidden="true"
                   />
                   <span
-                    className={`label transition-colors group-hover:text-ink ${
-                      isActive ? 'text-ink' : 'text-ink-3'
+                    className={`label transition-colors group-hover:text-accent-2 ${
+                      isActive ? 'text-accent-2 neon-2' : 'text-ink-3'
                     }`}
                   >
                     {link.label}
@@ -89,7 +94,7 @@ export function Rail({ start }: { start: boolean }) {
         <Item className="flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-transform duration-300 hover:-translate-y-0.5"
+            className="notch-sm tube inline-flex items-center gap-2 bg-accent px-5 py-2.5 font-display text-sm font-semibold uppercase tracking-widest text-paper transition-transform duration-300 hover:-translate-y-0.5"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Email
@@ -99,14 +104,14 @@ export function Rail({ start }: { start: boolean }) {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink"
+            className="notch-sm inline-flex h-11 w-11 items-center justify-center border border-line text-ink-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-2 hover:text-accent-2"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={profile.resume}
             aria-label="Résumé"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink"
+            className="notch-sm inline-flex h-11 w-11 items-center justify-center border border-line text-ink-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-2 hover:text-accent-2"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
           </a>

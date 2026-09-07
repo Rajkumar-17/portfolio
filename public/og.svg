@@ -1,17 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#F0ECE4"/>
-  <g stroke="#23211E" stroke-opacity="0.09" stroke-width="1">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#FF2E88" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2E88"/>
+      <stop offset="100%" stop-color="#22E0FF"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.5" fill="#000000" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#07070D"/>
+
+  <!-- City grid -->
+  <g stroke="#22E0FF" stroke-opacity="0.09" stroke-width="1">
     <path d="M48 0V630M144 0V630M240 0V630M336 0V630M432 0V630M528 0V630M624 0V630M720 0V630M816 0V630M912 0V630M1008 0V630M1104 0V630"/>
     <path d="M0 48H1200M0 144H1200M0 240H1200M0 336H1200M0 432H1200M0 528H1200"/>
   </g>
-  <g stroke="#23211E" stroke-opacity="0.3" stroke-width="2" fill="none">
+  <rect width="1200" height="630" fill="url(#floor)"/>
+
+  <!-- HUD brackets -->
+  <g stroke="#22E0FF" stroke-opacity="0.6" stroke-width="2" fill="none">
     <path d="M40 40H70M40 40V70M1160 40H1130M1160 40V70M40 590H70M40 590V560M1160 590H1130M1160 590V560"/>
   </g>
-  <text x="96" y="150" font-family="Helvetica, Arial, sans-serif" font-size="17" letter-spacing="5" fill="#B93F27">SHEET 01 — TITLE</text>
-  <text x="96" y="290" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#23211E">Rajkumar Gehlot</text>
-  <path d="M96 330H700" stroke="#23211E" stroke-opacity="0.2" stroke-width="2"/>
-  <text x="96" y="382" font-family="monospace" font-size="27" fill="#4A4741">Full-stack engineer / Game developer / 3D artist</text>
-  <text x="96" y="440" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#7C776E">Jaipur, India</text>
-  <rect x="96" y="486" width="292" height="46" fill="#B93F27"/>
-  <text x="118" y="516" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="3" fill="#F0ECE4">AVAILABLE FOR FREELANCE</text>
+
+  <text x="96" y="150" font-family="monospace" font-size="17" letter-spacing="6" fill="#FF2E88" filter="url(#glow)">RAJKUMARGEHLOT.VERCEL.APP</text>
+
+  <!-- The sign, landed slightly out of register -->
+  <text x="99" y="292" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#FF2E88" opacity="0.55">Rajkumar Gehlot</text>
+  <text x="93" y="288" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#22E0FF" opacity="0.55">Rajkumar Gehlot</text>
+  <text x="96" y="290" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#E9F4FF">Rajkumar Gehlot</text>
+
+  <path d="M96 330H700" stroke="url(#rule)" stroke-width="2"/>
+  <text x="96" y="382" font-family="monospace" font-size="27" fill="#22E0FF">Full-stack engineer / Game developer / 3D artist</text>
+  <text x="96" y="440" font-family="monospace" font-size="24" letter-spacing="3" fill="#7288B3">JAIPUR, INDIA</text>
+
+  <!-- Cut-corner plate -->
+  <path d="M108 486H388V518L376 532H96V500Z" fill="#FF2E88"/>
+  <text x="120" y="516" font-family="monospace" font-size="18" letter-spacing="3" fill="#07070D">AVAILABLE FOR FREELANCE</text>
+
+  <!-- Scanlines, tiled over the whole plate -->
+  <rect width="1200" height="630" fill="url(#scan)"/>
 </svg>

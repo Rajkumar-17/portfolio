@@ -5,8 +5,8 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { WireCube } from '../motion/WireCube'
 
 /**
- * The overture. Name on a bare field, then the curtain lifts to leave the page
- * beneath.
+ * The overture. A cold boot: the sign strikes on a black field, the frame
+ * brackets close around it, then the curtain lifts to leave the page beneath.
  *
  * The page is already mounted and painted behind this, so nothing is being
  * waited on — this is a curtain, not a loading screen, and it can be skipped at
@@ -57,7 +57,16 @@ export function Overture({ onDone }: { onDone: () => void }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+          {/* The frame closes around the plate, inset from the bezel. */}
+          <motion.div
+            className="hud pointer-events-none absolute inset-6 md:inset-10"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.75 }}
+          />
+
+          <div className="gutter relative flex h-full flex-col items-center justify-center py-10 text-center">
             <WireCube start className="mb-8 h-16 w-16" />
 
             <motion.p
@@ -69,24 +78,25 @@ export function Overture({ onDone }: { onDone: () => void }) {
               {profile.location}
             </motion.p>
 
+            {/* The sign strikes: it lands out of register, then pulls in. */}
             <motion.p
-              className="text-display mt-5 font-bold text-ink"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-display mt-5 font-bold text-ink"
+              initial={{ opacity: 0, y: 10, textShadow: '0.12em 0 #ff2e88, -0.12em 0 #22e0ff' }}
+              animate={{ opacity: 1, y: 0, textShadow: '0.03em 0 #ff2e8899, -0.03em 0 #22e0ff99' }}
+              transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
               {profile.name}
             </motion.p>
 
             <motion.div
-              className="mt-7 h-px w-full max-w-xs origin-center bg-line"
+              className="mt-7 h-px w-full max-w-xs origin-center bg-gradient-to-r from-transparent via-accent to-transparent"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             />
 
             <motion.p
-              className="mt-7 text-sm text-ink-2"
+              className="font-display mt-7 text-sm font-semibold uppercase tracking-[0.2em] text-accent-2 neon-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.6 }}

@@ -12,9 +12,9 @@ export function Skills() {
         {toolset.map((group) => (
           <Item
             key={group.group}
-            className="grid grid-cols-1 gap-x-8 gap-y-1 border-t border-line py-5 lg:grid-cols-12"
+            className="grid grid-cols-1 gap-x-8 gap-y-1 border-b border-line py-5 transition-colors hover:border-accent-2/50 lg:grid-cols-12"
           >
-            <dt className="label text-ink-3 lg:col-span-3">{group.group}</dt>
+            <dt className="label text-accent lg:col-span-3">{group.group}</dt>
             <dd className="max-w-prose leading-relaxed text-ink-2 lg:col-span-9">
               {group.items.join(' · ')}
             </dd>
@@ -22,7 +22,6 @@ export function Skills() {
         ))}
       </Stagger>
 
-      <div className="h-px w-full bg-line" />
     </section>
   )
 }
