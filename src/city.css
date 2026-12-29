@@ -66,3 +66,10 @@
 .city-intro p{font-size:13px}
 @media(max-width:1000px){.city-intro{width:210px;padding:12px}.city-intro h1{font-size:2.65rem}.city-intro p{font-size:12px}}
 @media(max-width:680px){.city-intro{width:177px;padding:10px;border-radius:10px}.city-intro h1{font-size:1.85rem;line-height:1;margin:8px 0}.city-intro p{font-size:10px;line-height:1.35}.city-intro .city-stats{margin-top:7px}.city-header-actions button{white-space:nowrap}.city-header-actions a{flex-shrink:0}}
+
+/* Game mode: a single fullscreen WebGL canvas, no webpage overlays or scrolling. */
+.city-game{height:100dvh;min-height:0;overscroll-behavior:none;overflow:hidden}
+.city-game .city-world{touch-action:none;cursor:grab}
+.city-game .city-world:active{cursor:grabbing}
+.city-game canvas{outline:none;touch-action:none}
+body:has(.city-game){overflow:hidden;overscroll-behavior:none}
