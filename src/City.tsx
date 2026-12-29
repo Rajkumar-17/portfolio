@@ -158,7 +158,7 @@ function makeWorld(host: HTMLDivElement, labels: (HTMLButtonElement|null)[], min
     instance.instanceMatrix.needsUpdate=true;instance.computeBoundingSphere();scene.add(instance)
   }
   // Player: friendly little rover with a luminous face and independent roll animation.
-  const bot=new THREE.Group();scene.add(bot);bot.position.set(0,.45,0)
+  const bot=new THREE.Group();scene.add(bot);bot.position.set(0,.45,0);bot.scale.setScalar(1.22)
   const torso=new THREE.Group();bot.add(torso)
   box(torso,0,.58,0,1.18,.64,.82,'#f5bd61')
   box(torso,0,.38,0,1.26,.18,.92,'#384e52')
@@ -225,7 +225,7 @@ function makeWorld(host: HTMLDivElement, labels: (HTMLButtonElement|null)[], min
   function blocked(x:number,z:number){return blocks.some(b=>Math.abs(x-b.x)<b.w/2+.55&&Math.abs(z-b.z)<b.d/2+.55)}
   function move(dx:number,dz:number){const x=clamp(bot.position.x+dx,-22,22),z=clamp(bot.position.z+dz,-22,22);if(!blocked(x,bot.position.z))bot.position.x=x;if(!blocked(bot.position.x,z))bot.position.z=z}
   let width=1,height=1
-  const resize=()=>{width=host.clientWidth;height=host.clientHeight;if(!width||!height)return;const aspect=width/height;const view=aspect<.85?43:aspect<1.3?40:35;camera.top=view/2;camera.bottom=-view/2;camera.left=-view*aspect/2;camera.right=view*aspect/2;camera.updateProjectionMatrix();renderer.setSize(width,height,false)}
+  const resize=()=>{width=host.clientWidth;height=host.clientHeight;if(!width||!height)return;const aspect=width/height;const view=aspect<.85?48:aspect<1.3?40:35;camera.top=view/2;camera.bottom=-view/2;camera.left=-view*aspect/2;camera.right=view*aspect/2;camera.updateProjectionMatrix();renderer.setSize(width,height,false)}
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize()
   const up=new THREE.Vector3(-offset.x,0,-offset.z).normalize(), right=new THREE.Vector3(-up.z,0,up.x)
   const dir=new THREE.Vector3(), proj=new THREE.Vector3()
@@ -235,7 +235,7 @@ function makeWorld(host: HTMLDivElement, labels: (HTMLButtonElement|null)[], min
     if(slowFrames===8&&renderer.getPixelRatio()>.62){renderer.setPixelRatio(Math.max(.62,renderer.getPixelRatio()*.72));renderer.setSize(width,height,false);slowFrames=0}
     dir.set(0,0,0)
     if(keys.has('up'))dir.add(up);if(keys.has('down'))dir.sub(up);if(keys.has('right'))dir.add(right);if(keys.has('left'))dir.sub(right)
-    if(dir.lengthSq()===0&&waypoints.length){const t=waypoints[0];dir.set(t.x-bot.position.x,0,t.z-bot.position.z);if(dir.length()<.25){waypoints.shift();if(!waypoints.length){goalRing.visible=false;if(destination)setArrival(destination);destination=undefined}}}
+    if(dir.lengthSq()===0&&waypoints.length){const t=waypoints[0];dir.set(t.x-bot.position.x,0,t.z-bot.position.z);if(dir.length()<.25){waypoints.shift();if(!waypoints.length){dir.set(0,0,0);goalRing.visible=false;if(destination)setArrival(destination);destination=undefined}else dir.set(waypoints[0].x-bot.position.x,0,waypoints[0].z-bot.position.z)}}
     if(dir.lengthSq()>.01){
       const speed=6.5;dir.normalize();const before=bot.position.clone();const step=waypoints.length&&!keys.size?Math.min(speed*dt,Math.hypot(waypoints[0].x-bot.position.x,waypoints[0].z-bot.position.z)):speed*dt;move(dir.x*step,dir.z*step)
       const rot=Math.atan2(dir.x,dir.z);bot.rotation.y+=Math.atan2(Math.sin(rot-bot.rotation.y),Math.cos(rot-bot.rotation.y))*Math.min(1,dt*12)
