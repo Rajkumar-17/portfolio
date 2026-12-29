@@ -1,16 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <filter id="g" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <rect width="64" height="64" fill="#07070D"/>
-  <g stroke="#1D2340" stroke-width="1">
-    <path d="M16 0V64M32 0V64M48 0V64M0 16H64M0 32H64M0 48H64"/>
-  </g>
-  <path d="M8 8 H20 M8 8 V20 M56 8 H44 M56 8 V20 M8 56 H20 M8 56 V44 M56 56 H44 M56 56 V44"
-        stroke="#22E0FF" stroke-width="2" fill="none" filter="url(#g)"/>
-  <text x="32" y="43" text-anchor="middle" font-family="'Chakra Petch', Helvetica, Arial, sans-serif"
-        font-size="32" font-weight="700" fill="#FF2E88" filter="url(#g)">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#101312"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#333b35" stroke-width="2"/>
+  <path d="M13 46V18h10c8 0 12 5 12 11 0 5-3 9-7 10l8 7h-9l-10-10h-1v10zm3-16h7c3 0 5-2 5-5s-2-5-5-5h-7z" fill="#f5f4ee"/>
+  <path d="M52 22c-2-3-6-5-10-5-8 0-14 7-14 15s6 15 14 15c5 0 9-2 12-5V31H42v6h6v3c-2 1-4 2-6 2-5 0-8-4-8-10s3-9 8-9c3 0 5 1 6 3z" fill="#d5ef90"/>
+  <circle cx="55" cy="48" r="3" fill="#d5ef90"/>
 </svg>

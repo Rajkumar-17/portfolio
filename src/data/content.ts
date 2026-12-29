@@ -44,7 +44,7 @@ export const currentRole = {
   title: 'Senior Software Developer',
   company: 'Ascend Capital',
   place: 'Jaipur',
-  period: 'Mar 2024 — Present',
+  period: 'Mar 2024 — Aug 2026',
   note: 'Six systems in production, serving field staff, dealers, HR and finance.',
 } as const
 
@@ -371,7 +371,7 @@ export const eras = [
     id: 'code',
     numeral: 'II',
     title: 'Code',
-    years: '2024 — now',
+    years: '2024 — 2026',
     lead: 'The drawing becomes a system that has to stay up.',
     body: 'Senior Software Developer at Ascend Capital. Six platforms in production — lending, field operations, dealers, HR, auth, accounts. Queues, schedulers, migrations, refresh tokens, deployments at 2am. The unglamorous part where the work is actually proven.',
     marks: ['Node.js & Express', 'PostgreSQL & Redis', 'Microservices', 'Production ownership'],

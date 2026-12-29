@@ -1,51 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <linearGradient id="floor" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#FF2E88" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FF2E88"/>
-      <stop offset="100%" stop-color="#22E0FF"/>
-    </linearGradient>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1.5" fill="#000000" fill-opacity="0.28"/>
-    </pattern>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#465348"/></pattern>
   </defs>
-
-  <rect width="1200" height="630" fill="#07070D"/>
-
-  <!-- City grid -->
-  <g stroke="#22E0FF" stroke-opacity="0.09" stroke-width="1">
-    <path d="M48 0V630M144 0V630M240 0V630M336 0V630M432 0V630M528 0V630M624 0V630M720 0V630M816 0V630M912 0V630M1008 0V630M1104 0V630"/>
-    <path d="M0 48H1200M0 144H1200M0 240H1200M0 336H1200M0 432H1200M0 528H1200"/>
+  <rect width="1200" height="630" fill="#101312"/>
+  <rect x="768" y="72" width="370" height="486" rx="16" fill="#171b19" stroke="#333b35" stroke-width="2"/>
+  <rect x="790" y="95" width="326" height="439" fill="url(#grid)"/>
+  <circle cx="953" cy="315" r="99" fill="none" stroke="#333b35" stroke-dasharray="5 9" stroke-width="2"/>
+  <path d="M821 185H869Q889 185 889 205V281H917M988 281H1015V205Q1015 185 1035 185H1090M821 445H869Q889 445 889 425V348H917M988 348H1015V425Q1015 445 1035 445H1090" fill="none" stroke="#d5ef90" stroke-width="2" opacity=".65"/>
+  <rect x="915" y="277" width="76" height="76" rx="17" fill="#1e2420" stroke="#d5ef90" stroke-width="2"/>
+  <path d="m931 306 22-13 22 13-22 13-22-13zm0 13 22 13 22-13m-44 13 22 13 22-13" fill="none" stroke="#d5ef90" stroke-width="2"/>
+  <g fill="#101312" stroke="#72c9bd" stroke-width="2"><rect x="805" y="162" width="62" height="46" rx="8"/><rect x="1035" y="162" width="62" height="46" rx="8"/><rect x="805" y="422" width="62" height="46" rx="8"/><rect x="1035" y="422" width="62" height="46" rx="8"/></g>
+  <g font-family="Arial, sans-serif" font-weight="600">
+    <text x="67" y="98" font-size="26" fill="#d5ef90" letter-spacing="4">RAJKUMAR GEHLOT</text>
+    <text x="64" y="236" font-size="80" fill="#f5f4ee" letter-spacing="-5">Code that</text>
+    <text x="64" y="331" font-size="80" fill="#f5f4ee" letter-spacing="-5">makes things</text>
+    <text x="64" y="426" font-size="80" fill="#d5ef90" letter-spacing="-5">work.</text>
+    <text x="67" y="511" font-size="23" fill="#b6bdb6">BACKEND · FULL STACK · APPLIED AI</text>
+    <text x="67" y="557" font-size="20" fill="#919e93">Node.js / PostgreSQL / React  ·  Jaipur, India</text>
   </g>
-  <rect width="1200" height="630" fill="url(#floor)"/>
-
-  <!-- HUD brackets -->
-  <g stroke="#22E0FF" stroke-opacity="0.6" stroke-width="2" fill="none">
-    <path d="M40 40H70M40 40V70M1160 40H1130M1160 40V70M40 590H70M40 590V560M1160 590H1130M1160 590V560"/>
-  </g>
-
-  <text x="96" y="150" font-family="monospace" font-size="17" letter-spacing="6" fill="#FF2E88" filter="url(#glow)">RAJKUMARGEHLOT.VERCEL.APP</text>
-
-  <!-- The sign, landed slightly out of register -->
-  <text x="99" y="292" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#FF2E88" opacity="0.55">Rajkumar Gehlot</text>
-  <text x="93" y="288" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#22E0FF" opacity="0.55">Rajkumar Gehlot</text>
-  <text x="96" y="290" font-family="Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#E9F4FF">Rajkumar Gehlot</text>
-
-  <path d="M96 330H700" stroke="url(#rule)" stroke-width="2"/>
-  <text x="96" y="382" font-family="monospace" font-size="27" fill="#22E0FF">Full-stack engineer / Game developer / 3D artist</text>
-  <text x="96" y="440" font-family="monospace" font-size="24" letter-spacing="3" fill="#7288B3">JAIPUR, INDIA</text>
-
-  <!-- Cut-corner plate -->
-  <path d="M108 486H388V518L376 532H96V500Z" fill="#FF2E88"/>
-  <text x="120" y="516" font-family="monospace" font-size="18" letter-spacing="3" fill="#07070D">AVAILABLE FOR FREELANCE</text>
-
-  <!-- Scanlines, tiled over the whole plate -->
-  <rect width="1200" height="630" fill="url(#scan)"/>
 </svg>
