@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import './city.css'
+const City = lazy(() => import('./City'))
+const Runner = lazy(() => import('./Runner'))
 import {
   ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Boxes, BrainCircuit,
   Braces, Check, CircleDot, Code2, Database, Github, GitBranch, Globe2,
@@ -180,7 +183,7 @@ function Contact() {
   )
 }
 
-export default function App() {
+function ClassicPortfolio({ onCity }: { onCity: () => void }) {
   const [theme, setTheme] = useState<Theme>(initialTheme)
   const [menu, setMenu] = useState(false)
   useEffect(() => {
@@ -195,6 +198,7 @@ export default function App() {
           <a className="wordmark" href="#top" aria-label="Rajkumar Gehlot home"><span className="monogram">RG<span>.</span></span><span className="wordmark-text">RAJKUMAR<br/>GEHLOT</span></a>
           <nav className={`navigation${menu ? ' is-open' : ''}`} id="primary-navigation" aria-label="Primary navigation">{nav.map(item => <a key={item.href} href={item.href} onClick={() => setMenu(false)}>{item.text}</a>)}</nav>
           <div className="nav-actions">
+            <button type="button" className="classic-city-link" onClick={onCity}>Play 3D runner</button>
             <a className="nav-resume" href={profile.resume}>Résumé <ArrowUpRight size={15}/></a>
             <button className="icon-button" type="button" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(v => v === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}</button>
             <button type="button" className="icon-button mobile-menu" aria-controls="primary-navigation" aria-expanded={menu} aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu(v => !v)}>{menu ? <X size={20}/> : <Menu size={20}/>}</button>
@@ -232,4 +236,26 @@ export default function App() {
       <footer className="container footer"><span>© {new Date().getFullYear()} {profile.name}</span><span className="mono">MADE WITH REACT + VITE</span><a href="#top">Back to top <ArrowUpRight size={14}/></a></footer>
     </>
   )
+}
+
+export default function App() {
+  const initialClassic = () => Boolean(location.hash && location.hash !== '#city') || new URLSearchParams(location.search).get('view') === 'classic'
+  const [classic, setClassic] = useState(initialClassic)
+  const [city, setCity] = useState(()=>new URLSearchParams(location.search).get('view')==='city')
+  function showClassic(section?:string) {
+    history.replaceState(null,'', location.pathname + '?view=classic' + (section ? '#' + section : ''))
+    setClassic(true)
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(section) document.getElementById(section)?.scrollIntoView({behavior:'instant'})
+      else window.scrollTo(0,0)
+    }))
+  }
+  function showCity() {
+    history.replaceState(null,'',location.pathname)
+    window.scrollTo(0,0)
+    setClassic(false)
+    setCity(false)
+  }
+  function exploreCity(){history.replaceState(null,'',location.pathname+'?view=city');setCity(true)}
+  return classic ? <ClassicPortfolio onCity={showCity}/> : <Suspense fallback={<div style={{minHeight:'100svh',background:'#e6cda9',color:'#253c3b',display:'grid',placeContent:'center',textAlign:'center',gap:12}}><h1>Loading the 3D runner…</h1><button onClick={()=>showClassic()}>Open classic portfolio</button></div>}>{city?<City onClassic={showClassic}/>:<Runner onClassic={()=>showClassic()} onCity={exploreCity}/>}</Suspense>
 }
