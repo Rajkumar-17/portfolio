@@ -1,10 +1,10 @@
 {
-  "name": "Rajkumar Gehlot — Full-stack Engineer, Game Developer & 3D Artist",
+  "name": "Rajkumar Gehlot \u2014 Backend & Full-stack Engineer",
   "short_name": "Rajkumar Gehlot",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07070D",
-  "theme_color": "#07070D",
+  "background_color": "#101312",
+  "theme_color": "#101312",
   "icons": [
     {
       "src": "/favicon.svg",

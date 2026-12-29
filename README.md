@@ -1,61 +1,28 @@
 # Rajkumar Gehlot — Portfolio
 
-Personal site for Rajkumar Gehlot: full-stack engineer, game developer, 3D artist. Jaipur, India.
+A responsive, accessible React + TypeScript portfolio for a backend/full-stack
+engineer focused on production systems and applied AI.
 
-One scrolling page, four sections, no framework beyond React and Vite.
+## Design
 
-## Structure
+The studio layout replaces the old CRT intro and sticky rail with a readable
+hero, an interactive illustrative system diagram, a project library with filters
+and expandable case studies, an experience timeline, a technical toolkit and
+contact links. Dark/light themes persist locally; reduced-motion preferences are
+respected. Project descriptions and links are backed by the existing portfolio
+and public repositories; internal projects remain marked private.
 
-```
-src/
-  App.tsx              the whole page — Overture + Nav + four sections
-  intro/Overture.tsx   the opening curtain (name, roles, location)
-  site/Nav.tsx         sticky header with anchor links
-  site/Hero.tsx        name, roles, proposition, three calls to action
-  site/Work.tsx        nine projects — headline and stack, one row each
-  site/Skills.tsx      the toolset, grouped
-  site/Contact.tsx     email, phone, GitHub, résumé
-  data/content.ts      every word on the site
-  index.css            colour tokens and the handful of base rules
-```
-
-## The opening curtain
-
-`Overture` covers the page for 2.6 seconds with the name, roles and location, then lifts. The page
-underneath is fully rendered the entire time — nothing is being waited on, so it is a curtain and
-not a loading screen. Click, <kbd>Enter</kbd> or <kbd>Esc</kbd> skips it, and under
-`prefers-reduced-motion: reduce` it never shows at all.
-
-## Why it looks like this
-
-- **The first paint is plain text.** Name, roles, location, availability and the value proposition
-  carry no animation gating them. Visual-appeal judgements land in around 50ms and recruiters
-  average ~7.4s on a first scan, so nothing important waits on a reveal.
-- **No live 3D.** three.js costs ~87KB gzipped before a single model loads, and GitHub has
-  thousands of near-identical tutorial-derived "3D developer portfolios". For someone who actually
-  models, shipping generic tutorial 3D reads as following rather than authoring.
-- **Deliberately avoided:** dark-mode-plus-neon, "Hi, I'm X", terminal/CLI portfolios, particle
-  constellations, matrix rain, tech-stack logo walls, skill percentage bars, certificate grids,
-  GitHub contribution graphs, custom cursors, scroll-jacking, bento grids, glassmorphism, sound
-  gates, percentage preloaders, and "ask my AI about my resume" widgets.
-
-## Content
-
-All copy lives in `src/data/content.ts`. Components read from it and hardcode nothing.
-Everything in it comes from `resume-2025.pdf` or the public GitHub account — nothing is invented.
-
-`content.ts` also holds `eras`, `about` and `threeD`, which the current four-section page does not
-render. They are kept so those sections can be added back without rewriting the copy. The same
-applies to the `NEEDS_URL` entries — `linkedin`, `behance` and `cgtrader` — which nothing links to
-at the moment.
-
-Worth replacing: `public/resume.pdf` whenever the resume is updated.
-
-## Commands
+## Development
 
 ```sh
-npm run dev        # vite dev server
-npm run typecheck  # tsc -b
-npm run build      # typecheck, then production build to dist/
-npm run preview    # serve dist/
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
+
+The Vite app deploys to Vercel using the existing configuration. Update
+`src/data/content.ts` when project facts change and replace `public/resume.pdf`
+when the owner supplies an updated public résumé. No new dependencies or
+backend services are required.
